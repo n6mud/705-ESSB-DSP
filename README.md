@@ -17,6 +17,38 @@ integration and RF measurements are pending.
   separate instances for transmit and receive. This direct convolution is
   a reference implementation. Measure CPU load before real-time use.
 
+## Interactive EQ
+
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and
+open [the EQ panel](http://127.0.0.1:8000/examples/). The included WebAssembly
+module runs the C controls and response calculation at 48 kHz. The preview
+does not capture audio or control a radio.
+
+Drag numbered points to change center frequency and gain. The curve shows
+the combined response, clipped to the visible ?18 dB range. Use the numbered
+buttons to reach overlapping points. Use sliders, arrow keys or the mouse
+wheel for fine adjustments. Five and ten bands have independent settings
+for the current session. Bypass applies to both. Flatten resets only the
+current profile's gains.
+
+### Native integration
+
+Compile `src/eq_panel.c` with `src/parametric_eq.c`. Initialize an `EqPanel`
+with `panel_init(&panel, sample_rate)`. Process samples through
+`eq_process(&panel.dsp, sample)`. Serialize edits between audio blocks.
+Use `panel_turn` with signed encoder detents and PANEL_BAND, PANEL_HZ,
+PANEL_DB or PANEL_Q. One step selects one band, 1 Hz, 0.5 dB or 0.05 Q.
+For touch, select a zero-based band with `panel_set` then call `panel_drag`
+with normalized coordinates. The x-axis spans 40 to 6000 Hz logarithmically.
+Draw the curve from `panel_response` in dB. The host supplies its own display
+and hardware drivers. See [the panel test](tests/test_panel.c) for usage.
+
+Rebuild the browser module with Python's ziglang package from the project root:
+
+```sh
+python -m ziglang cc -target wasm32-wasi -mexec-model=reactor -Oz -Isrc src/parametric_eq.c src/eq_panel.c examples/browser.c '-Wl,--export=start,--export=panel_read,--export=panel_set,--export=panel_turn,--export=panel_drag,--export=panel_bands,--export=panel_response,--export=panel_bypass' -o examples/eq.wasm
+```
+
 ## Layout
 
 | Directory | Purpose |
