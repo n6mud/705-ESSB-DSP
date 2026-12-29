@@ -37,6 +37,8 @@ Use the HTTP link so the browser can load the JavaScript and WebAssembly files.
 
 ## Try the controls
 
+[View the default 10-band EQ settings](default-eq.md).
+
 1. Select **10 bands**, then **7**. The starting frequency is 1000 Hz.
 2. Raise **Gain** to +6 dB. The curve should peak at 1 kHz.
 3. Increase **Q** to narrow the peak. Drag the numbered point left or right

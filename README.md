@@ -21,6 +21,8 @@ integration and RF measurements are pending.
 
 [Follow the quick-start guide](docs/run-example.md) for Windows, macOS and Linux.
 
+[View the default 10-band EQ settings](docs/default-eq.md).
+
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory examples`
 and open [the EQ panel](http://127.0.0.1:8000/). The included WebAssembly
 module runs the C controls and response calculation at 48 kHz. The preview
