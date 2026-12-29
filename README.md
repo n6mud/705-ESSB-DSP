@@ -19,13 +19,15 @@ integration and RF measurements are pending.
 
 ## Interactive EQ
 
-From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and
-open [the EQ panel](http://127.0.0.1:8000/examples/). The included WebAssembly
+[Follow the quick-start guide](docs/run-example.md) for Windows, macOS and Linux.
+
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory examples`
+and open [the EQ panel](http://127.0.0.1:8000/). The included WebAssembly
 module runs the C controls and response calculation at 48 kHz. The preview
 does not capture audio or control a radio.
 
 Drag numbered points to change center frequency and gain. The curve shows
-the combined response, clipped to the visible ?18 dB range. Use the numbered
+the combined response, clipped to the visible +/-18 dB range. Use the numbered
 buttons to reach overlapping points. Use sliders, arrow keys or the mouse
 wheel for fine adjustments. Five and ten bands have independent settings
 for the current session. Bypass applies to both. Flatten resets only the
